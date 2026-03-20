@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia: Como consolidar tus datos de Excel en minutos usando IA | RushData</title>
+  <meta name="description" content="Descarga gratis la guia con 13 prompts de IA para consolidar datos de Excel. Para directores de operaciones y duenos de PYMES.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #1a1a1a;
+      background: #f8fafc;
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: white;
+      padding: 60px 20px 50px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: #93c5fd;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .hero h1 { font-size: 40px; }
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #cbd5e1;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: -30px;
+    }
+
+    @media (min-width: 768px) {
+      .content-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+    }
+
+    /* --- Form Card --- */
+    .form-card {
+      background: white;
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      order: -1;
+    }
+
+    @media (min-width: 768px) {
+      .form-card { order: 0; }
+    }
+
+    .form-card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .form-card .subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #1a1a1a;
+      background: #f8fafc;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: white;
+    }
+
+    .form-group input::placeholder {
+      color: #94a3b8;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-submit:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .privacy {
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* --- Benefits --- */
+    .benefits {
+      padding-top: 12px;
+    }
+
+    .benefits h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .benefit-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: #eff6ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    .benefit-text {
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .benefit-text strong {
+      color: #0f172a;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* --- Social Proof --- */
+    .social-proof {
+      background: white;
+      border-top: 1px solid #e2e8f0;
+      padding: 40px 20px;
+      margin-top: 48px;
+    }
+
+    .social-proof-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .social-proof h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .metrics { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .metric {
+      padding: 8px;
+    }
+
+    .metric-number {
+      font-size: 28px;
+      font-weight: 800;
+      color: #2563eb;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* --- Footer --- */
+    .footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .footer a {
+      color: #64748b;
+      text-decoration: none;
+    }
+
+    /* --- Success State --- */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .success-message .check {
+      width: 56px;
+      height: 56px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #16a34a;
+      margin-bottom: 16px;
+    }
+
+    .success-message h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .success-message p {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    /* --- Error State --- */
+    .error-message {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">GUIA GRATUITA</div>
+      <h1>Como consolidar tus datos de Excel en minutos usando IA</h1>
+      <p>13 prompts listos para copiar y pegar en Claude. Para directores de operaciones y duenos de PYMES.</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="content-grid">
+
+      <!-- FORM -->
+      <div class="form-card">
+        <h2>Descarga la guia gratis</h2>
+        <p class="subtitle">Te la enviamos directo a tu correo.</p>
+
+        <div class="error-message" id="errorMsg">
+          Hubo un error al enviar. Intenta de nuevo o escribenos a mario@rushdata.com.mx
+        </div>
+
+        <form id="leadForm">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email corporativo</label>
+            <input type="email" id="email" name="email" placeholder="tu@empresa.com" required>
+          </div>
+          <div class="form-group">
+            <label for="empresa">Empresa <span style="color:#94a3b8; font-weight:400;">(opcional)</span></label>
+            <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa">
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">Quiero la guia</button>
+          <p class="privacy">Sin spam. Solo te enviaremos la guia y contenido de valor.</p>
+        </form>
+
+        <div class="success-message" id="successMsg">
+          <div class="check">&#10003;</div>
+          <h3>Listo, revisa tu correo</h3>
+          <p>En los proximos minutos recibiras la guia en tu bandeja de entrada. Si no la ves, revisa la carpeta de spam.</p>
+        </div>
+      </div>
+
+      <!-- BENEFITS -->
+      <div class="benefits">
+        <h3>Que vas a aprender:</h3>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">1</div>
+          <div class="benefit-text">
+            <strong>Consolidar 3+ archivos de Excel en minutos</strong>
+            Aunque cada sucursal use formatos, fechas y nombres diferentes.
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">2</div>
+          <div class="benefit-text">
+            <strong>Estandarizar fechas, SKUs y monedas</strong>
+            Prompts exactos para limpiar el caos de formatos en segundos.
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">3</div>
+          <div class="benefit-text">
+            <strong>Generar reportes ejecutivos desde datos crudos</strong>
+            Resumen con comparaciones, alertas y recomendaciones para tu junta.
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">4</div>
+          <div class="benefit-text">
+            <strong>Cruzar ventas con inventario</strong>
+            Detecta riesgos de stockout antes de que tu cliente se quede sin producto.
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">5</div>
+          <div class="benefit-text">
+            <strong>13 prompts listos para copiar y pegar</strong>
+            Cada uno disenado para funcionar tal cual en Claude. Sin modificaciones.
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">+</div>
+          <div class="benefit-text">
+            <strong>Preparar datos para junta en 10 minutos</strong>
+            Incluye KPIs, preguntas que te van a hacer, y recomendaciones.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="social-proof">
+    <div class="social-proof-inner">
+      <h3>Resultados reales de clientes de RushData</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-number">972</div>
+          <div class="metric-label">tiendas en 1 dashboard</div>
+        </div>
+        <div class="metric">
+          <div class="metric-number">3 seg</div>
+          <div class="metric-label">en lugar de 3 dias</div>
+        </div>
+        <div class="metric">
+          <div class="metric-number">98%</div>
+          <div class="metric-label">fill rate (vs 60%)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-number">70%</div>
+          <div class="metric-label">consultas automatizadas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>RushData | Consultoria de datos e IA para PYMES</p>
+    <p style="margin-top:4px;"><a href="https://rushdata.com.mx">rushdata.com.mx</a> | mario@rushdata.com.mx</p>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    // =============================================
+    // CONFIGURACION: Cambia esta URL por tu webhook de n8n
+    // =============================================
+    const WEBHOOK_URL = 'https://rushdatamx.app.n8n.cloud/webhook/lead-magnet-excel';
+
+    const form = document.getElementById('leadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successMsg = document.getElementById('successMsg');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+
+      const data = {
+        nombre: document.getElementById('nombre').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        empresa: document.getElementById('empresa').value.trim(),
+        fuente: 'landing-lead-magnet-excel',
+        fecha: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (!res.ok) throw new Error('Error en servidor');
+
+        form.style.display = 'none';
+        successMsg.style.display = 'block';
+
+      } catch (err) {
+        errorMsg.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Quiero la guia';
+      }
+    });
+  </script>
+
+</body>
+</html>
